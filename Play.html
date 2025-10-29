@@ -1,0 +1,57 @@
+опубликовать сегодня: <!DOCTYPE html>
+<html>
+<head>
+    <title>Найди Клад!</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body bgcolor="black" text="gold" style="text-align: center;">
+    <h1>Найди клад!</h1>
+    <img id="map" src="Karta-1.jpg" border="2" width="800" height="800" style="cursor:pointer;">
+    <font size="7"><p id="distance"></p></font>
+    <script>
+        var width = 800;
+        var height = 800;
+        var getRandomNumber = function(size) {
+            return Math.floor(Math.random() * size);
+        };
+
+        var target = {
+            x: getRandomNumber(width),
+            y: getRandomNumber(height)
+        };
+
+        var clicks = 0;
+        $('#map').click(function(event) {
+            clicks += 1;
+            var offsetX = event.offsetX;
+            var offsetY = event.offsetY;
+            var diffX = offsetX - target.x;
+            var diffY = offsetY - target.y;
+            var distance = Math.sqrt(diffX * diffX + diffY * diffY);
+            $('#distance').text(getDistanceHint(distance));
+            if (distance < 8) {
+                alert("Клад найден! Сделано кликов: " + clicks);
+            }
+        });
+        function getDistanceHint(distance) {
+            if (distance < 20) {
+                return "Обожжешься!";
+            } else if (distance < 40) {
+                return "Очень горячо";
+            } else if (distance < 70) {
+                return "Горячо";
+            } else if (distance < 130) {
+                return "Тепло";
+            } else if (distance < 260) {
+                return "Холодно";
+            } else if (distance < 500) {
+                return "Очень холодно";
+            } else if (distance < 666) {
+                return "Очень очень холодно";
+            } else {
+                return "Замерзнешь!";
+            }
+        }
+    </script>
+</body>
+</html>
